@@ -1,0 +1,10 @@
+# Tunnel definitions for `./scripts/tunnel.sh all`.
+# Your authtoken stays in ngrok's own default config file — never put it here (this repo is public).
+version: "3"
+tunnels:
+  staging:
+    proto: http
+    addr: 8082
+  production:
+    proto: http
+    addr: 8083

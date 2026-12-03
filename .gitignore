@@ -1,0 +1,11 @@
+# local config / secrets — never commit (this repo is public)
+.env
+ngrok.yml
+
+# written by scripts/deploy.sh
+release.json
+
+# editor
+.idea/
+.vscode/
+.DS_Store

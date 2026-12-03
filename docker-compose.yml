@@ -1,0 +1,16 @@
+# Local development environment — works the same on Mac (Colima / Docker Desktop)
+# and Windows (Docker Desktop + WSL2). Edit files on your machine; the container serves them.
+services:
+  app:
+    image: php:8.4-cli
+    working_dir: /app
+    volumes:
+      - ./:/app
+    environment:
+      APP_ENV: local
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "8080:8000"
+    command: php -S 0.0.0.0:8000 -t public
