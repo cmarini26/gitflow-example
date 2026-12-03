@@ -76,5 +76,8 @@ function e(?string $s): string { return htmlspecialchars((string) $s, ENT_QUOTES
       <dt>Deployed</dt> <dd><?= e($release['deployed_at'] ?? 'not deployed (working copy)') ?></dd>
     </dl>
   </main>
+  <div style="max-width: 40rem; margin: 2rem auto; padding: 0 1rem; font-size: .875rem; color: #475569;">
+    This is some work.
+  </div>
 </body>
 </html>
