@@ -5,7 +5,8 @@
  * Environment comes from APP_ENV (set by docker-compose locally, by scripts/deploy.sh elsewhere).
  * Release info comes from ../release.json (written at deploy time) or, locally, from .git.
  */
-
+error_log("test error -> check this out");
+//throw new Exception("Something went wrong");
 $root    = dirname(__DIR__);
 $env     = getenv('APP_ENV') ?: 'local';
 $greeting = getenv('APP_GREETING') ?: 'Hello from the gitflow demo';
@@ -77,7 +78,7 @@ function e(?string $s): string { return htmlspecialchars((string) $s, ENT_QUOTES
     </dl>
   </main>
   <div style="max-width: 40rem; margin: 2rem auto; padding: 0 1rem; font-size: .875rem; color: #475569;">
-    This is some work.
+    This is some work. Workflow testing...
   </div>
 </body>
 </html>

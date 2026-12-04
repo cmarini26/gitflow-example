@@ -2,15 +2,20 @@
 # and Windows (Docker Desktop + WSL2). Edit files on your machine; the container serves them.
 services:
   app:
-    image: php:8.4-cli
-    working_dir: /app
+    image: php:8.3-apache
+    working_dir: /var/www/html
     volumes:
-      - ./:/app
+      - ./:/var/www/html
     environment:
       APP_ENV: local
+      APACHE_DOCUMENT_ROOT: /var/www/html/public
     env_file:
       - path: .env
         required: false
     ports:
-      - "8080:8000"
-    command: php -S 0.0.0.0:8000 -t public
+      - "8080:80"
+    # Point Apache's document root at public/, then start Apache in the foreground.
+    command: >
+      sh -c 'sed -ri -e "s!/var/www/html!$${APACHE_DOCUMENT_ROOT}!g" /etc/apache2/sites-available/*.conf
+      && sed -ri -e "s!/var/www/!$${APACHE_DOCUMENT_ROOT}!g" /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf
+      && exec apache2-foreground'
